@@ -25,6 +25,8 @@ const ICONS = {
   next: '<path d="M9 5l7 7-7 7"/>',
   up: '<path d="M5 15l7-7 7 7"/>',
   down: '<path d="M5 9l7 7 7-7"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  forward: '<path d="M4 12h14M13 6l6 6-6 6"/>',
 };
 
 function icon(name) {
@@ -49,7 +51,7 @@ function swapScreen(container, next, direction = 'forward') {
 
 const TABS = [
   { name: 'today', label: 'Hoy' },
-  { name: 'stats', label: 'Estadísticas' },
+  { name: 'week', label: 'Semana' },
   { name: 'settings', label: 'Ajustes' },
 ];
 
