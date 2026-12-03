@@ -1,0 +1,187 @@
+.ob,
+.ob-stage,
+.ob-step {
+  position: absolute;
+  inset: 0;
+}
+
+.ob-step {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding:
+    calc(env(safe-area-inset-top) + 40px)
+    max(calc(env(safe-area-inset-right) + 24px), calc((100% - 480px) / 2))
+    calc(env(safe-area-inset-bottom) + 64px)
+    max(calc(env(safe-area-inset-left) + 24px), calc((100% - 480px) / 2));
+}
+
+.ob-step-top {
+  gap: 24px;
+  padding-top: calc(env(safe-area-inset-top) + 13vh);
+}
+
+.ob-center {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* 17vw: los saludos de 5 caracteres anchos tienen que caber en el iPhone */
+.ob-hello {
+  font-size: min(72px, 17vw);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  transition: opacity 0.45s ease, transform 0.45s var(--spring);
+}
+
+.ob-hello.is-fading {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.ob-title {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.ob-subtitle {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 17px;
+}
+
+.ob-input {
+  width: 100%;
+  padding: 10px 0 14px;
+  border: 0;
+  border-bottom: 2px solid #3a3a3c;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: border-color 0.35s var(--spring);
+}
+
+.ob-input:focus {
+  border-bottom-color: var(--text);
+}
+
+.ob-input::placeholder {
+  color: #48484a;
+}
+
+.ob-step-habits .button {
+  flex: none;
+  margin-top: 24px;
+}
+
+.ob-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(92px, 112px);
+  align-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ob-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), border-color 0.35s var(--spring), background 0.35s var(--spring);
+}
+
+.ob-card:active {
+  transform: scale(0.96);
+}
+
+.ob-card[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--card));
+}
+
+.ob-card-emoji {
+  font-size: 26px;
+}
+
+.ob-final {
+  gap: 28px;
+}
+
+.ob-final-mark {
+  display: grid;
+  width: 88px;
+  height: 88px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  animation: ob-pop 0.8s var(--spring) both;
+}
+
+.ob-final-mark .icon {
+  width: 48px;
+  height: 48px;
+}
+
+.ob-final-mark svg {
+  stroke-width: 2.6;
+}
+
+.ob-final .ob-title {
+  animation: enter 0.8s var(--spring) 0.12s both;
+}
+
+.ob-dots {
+  position: absolute;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ob-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3a3a3c;
+  transition: background 0.35s var(--spring), transform 0.35s var(--spring);
+}
+
+.ob-dots span.is-active {
+  background: var(--text);
+  transform: scale(1.15);
+}
+
+@keyframes ob-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
